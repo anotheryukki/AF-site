@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$AF — America First</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red:        #E8192C;
+      --red-dark:   #B8000F;
+      --blue:       #0038A8;
+      --blue-deep:  #002070;
+      --blue-mid:   #0044CC;
+      --white:      #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--blue);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--blue-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--red); }
+
+    .f-bebas { font-family: 'Bebas Neue', sans-serif; }
+    .f-bc    { font-family: 'Barlow Condensed', sans-serif; }
+
+    /* ─── diagonal hatch texture (used on multiple sections) ─── */
+    .hatch::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 2px,
+        transparent 2px, transparent 22px
+      );
+    }
+
+    /* ─── flag stripe ─── */
+    .flag-bar {
+      height: 14px;
+      background: linear-gradient(90deg,
+        var(--blue)  0%      33.33%,
+        #fff         33.33%  66.66%,
+        var(--red)   66.66%  100%
+      );
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════
+       NAV  — bright blue
+    ═══════════════════════════════════ */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      height: 62px; display: flex; align-items: center;
+      background: var(--blue);
+      border-bottom: 4px solid var(--red);
+    }
+    /* subtle hatch on nav */
+    #nav::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 2px,
+        transparent 2px, transparent 22px
+      );
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 32px;
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      position: relative; z-index: 1;
+    }
+    .nav-links-center {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 28px;
+    }
+    .nav-link {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem; letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: #fff; }
+
+    .social-btn {
+      width: 32px; height: 32px;
+      border: 2px solid rgba(255,255,255,0.3); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.65); text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-btn:hover { color: #fff; border-color: #fff; background: rgba(255,255,255,0.15); }
+
+    .btn-nav {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem; letter-spacing: 0.12em;
+      padding: 8px 22px; background: var(--red); color: #fff; border: none; cursor: pointer;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+      transition: filter 0.2s, transform 0.15s;
+      margin-left: 8px;
+    }
+    .btn-nav:hover { filter: brightness(1.2); transform: translateY(-1px); }
+
+    /* ═══════════════════════════════════
+       HERO  — vivid blue, full energy
+    ═══════════════════════════════════ */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 80px 24px 80px;
+      overflow: hidden; isolation: isolate;
+      background: var(--blue);
+    }
+
+    /* stripes */
+    .hero-stripes {
+      position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 55px,
+        transparent     55px, transparent    110px
+      );
+    }
+    /* hatch */
+    .hero-hatch {
+      position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 2px,
+        transparent 2px, transparent 22px
+      );
+    }
+    /* radial overlays for depth */
+    .hero-glow-center {
+      position: absolute; width: 110%; height: 70%;
+      top: -10%; left: -5%;
+      background: radial-gradient(ellipse at center, rgba(232,25,44,0.3) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-glow-bottom {
+      position: absolute; width: 80%; height: 60%;
+      bottom: -20%; left: 50%; transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(0,20,100,0.5) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* Decorative large spinning stars */
+    .deco-star {
+      position: absolute; pointer-events: none; user-select: none;
+      color: rgba(255,255,255,0.12);
+      font-size: var(--sz, 90px);
+      animation: spinStar var(--d, 24s) linear infinite;
+      animation-direction: var(--dir, normal);
+    }
+    @keyframes spinStar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* Twinkle stars */
+    .star {
+      position: absolute; background: #fff; border-radius: 50%;
+      animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+      animation-delay: var(--dl, 0s);
+    }
+    @keyframes twinkle {
+      from { opacity: 0.05; transform: scale(1); }
+      to   { opacity: 1;    transform: scale(1.6); }
+    }
+
+    /* Particles */
+    @keyframes floatUp {
+      0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+      8%   { opacity: 0.85; }
+      90%  { opacity: 0.35; }
+      100% { transform: translateY(-115vh) translateX(var(--drift)) scale(0.2); opacity: 0; }
+    }
+    .particle {
+      position: absolute; border-radius: 50%;
+      animation: floatUp var(--d) linear infinite; animation-delay: var(--dl);
+    }
+
+    /* Logo float */
+    @keyframes logoFloat {
+      0%,100% { transform: translateY(0)   rotate(-2deg);
+                filter: drop-shadow(0 0 35px rgba(255,255,255,0.5)) drop-shadow(0 0 80px rgba(232,25,44,0.5)); }
+      50%      { transform: translateY(-14px) rotate(2deg);
+                filter: drop-shadow(0 0 55px rgba(255,255,255,0.7)) drop-shadow(0 0 120px rgba(232,25,44,0.6)); }
+    }
+    .logo-float { animation: logoFloat 6s ease-in-out infinite; }
+
+    /* Entrance animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fi { opacity: 0; animation: fadeUp 0.85s cubic-bezier(.16,1,.3,1) forwards; }
+    .d1{animation-delay:.05s} .d2{animation-delay:.18s}
+    .d3{animation-delay:.31s} .d4{animation-delay:.44s}
+    .d5{animation-delay:.57s} .d6{animation-delay:.70s}
+
+    /* Hero headline */
+    .hero-h1-top {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5.5rem, 14vw, 11rem);
+      color: #fff;
+      -webkit-text-stroke: 3px rgba(255,255,255,0.25);
+      text-shadow: 5px 5px 0 rgba(232,25,44,0.55), -3px -3px 0 rgba(0,0,100,0.3);
+      display: block; line-height: 0.85;
+    }
+    .hero-h1-bot {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(7rem, 17vw, 14rem);
+      color: var(--red);
+      -webkit-text-stroke: 3px rgba(232,25,44,0.4);
+      text-shadow: 5px 5px 0 rgba(0,0,0,0.4), -2px -2px 0 rgba(200,0,0,0.3);
+      display: block; line-height: 0.82;
+    }
+
+    /* Buy button */
+    .btn-hero {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 0.15em;
+      padding: 20px 64px; background: var(--red); color: #fff; border: none; cursor: pointer;
+      clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+      position: relative; overflow: hidden;
+      transition: filter 0.2s, transform 0.15s cubic-bezier(.34,1.56,.64,1);
+    }
+    .btn-hero::after {
+      content: '';
+      position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.4s;
+    }
+    .btn-hero:hover { filter: brightness(1.2); transform: translateY(-3px) scale(1.02); }
+    .btn-hero:hover::after { left: 150%; }
+
+    .btn-ghost-hero {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 0.15em;
+      padding: 17px 56px; background: transparent; color: #fff;
+      border: 3px solid rgba(255,255,255,0.55); cursor: pointer;
+      clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .btn-ghost-hero:hover { border-color: #fff; background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+
+    @keyframes buyPulse {
+      0%,100% { box-shadow: 0 6px 28px rgba(232,25,44,0.6); }
+      50%      { box-shadow: 0 6px 56px rgba(232,25,44,1), 0 0 90px rgba(232,25,44,0.3); }
+    }
+    .buy-pulse { animation: buyPulse 2.2s ease-in-out infinite; }
+
+    /* Scroll caret */
+    @keyframes bobDown {
+      0%,100% { transform: translateY(0) translateX(-50%); }
+      50%      { transform: translateY(10px) translateX(-50%); }
+    }
+    .scroll-bob { animation: bobDown 1.8s ease-in-out infinite; }
+
+    /* ═══════════════════════════════════
+       CHART  — blue-deep
+    ═══════════════════════════════════ */
+    #chart-section {
+      background: var(--blue-deep);
+      padding: 60px 24px;
+      position: relative; overflow: hidden;
+    }
+    #chart-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 2px,
+        transparent 2px, transparent 22px
+      );
+    }
+    .chart-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      padding: 10px 22px; font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.95rem; letter-spacing: 0.1em;
+      transition: all 0.2s;
+    }
+    .chart-link:hover { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* ═══════════════════════════════════
+       COMMUNITY  — blue (user's favourite)
+    ═══════════════════════════════════ */
+    #community {
+      background: var(--blue);
+      padding: 80px 24px;
+      position: relative; overflow: hidden; isolation: isolate;
+    }
+    #community::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 2px,
+        transparent 2px, transparent 22px
+      );
+    }
+    .ghost-text {
+      position: absolute; pointer-events: none; user-select: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(10rem, 22vw, 20rem);
+      color: rgba(255,255,255,0.045);
+      white-space: nowrap; letter-spacing: 0.05em; z-index: 0;
+    }
+    .comm-card {
+      background: rgba(255,255,255,0.1);
+      border: 3px solid rgba(255,255,255,0.2);
+      padding: 28px; position: relative; overflow: hidden;
+      transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), border-color 0.2s, background 0.2s;
+    }
+    .comm-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 100%; height: 4px; background: var(--red);
+    }
+    .comm-card:hover {
+      transform: translateY(-6px) rotate(-0.4deg);
+      border-color: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.18);
+    }
+    .btn-card {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; color: #fff; text-decoration: none;
+      padding: 6px 16px; font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem; letter-spacing: 0.12em; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.35); cursor: pointer;
+      text-transform: uppercase;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-card:hover { border-color: var(--red); background: var(--red); }
+
+    .btn-cta-main {
+      font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.15em;
+      padding: 20px 72px; background: var(--red); color: #fff; border: none; cursor: pointer;
+      clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+      transition: filter 0.2s, transform 0.15s cubic-bezier(.34,1.56,.64,1);
+    }
+    .btn-cta-main:hover { filter: brightness(1.2); transform: translateY(-3px) scale(1.03); }
+
+    .ca-box {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: rgba(0,0,0,0.25); border: 2px solid rgba(255,255,255,0.25);
+      padding: 13px 22px; flex-wrap: wrap; justify-content: center;
+    }
+    .ca-copy {
+      background: var(--red); border: none; color: #fff; cursor: pointer;
+      padding: 6px 16px; font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.95rem; letter-spacing: 0.1em; transition: filter 0.2s;
+    }
+    .ca-copy:hover { filter: brightness(1.2); }
+
+    /* ═══════════════════════════════════
+       FOOTER  — blue-deep
+    ═══════════════════════════════════ */
+    #footer {
+      background: var(--blue-deep);
+      padding: 44px 24px 24px;
+      position: relative; overflow: hidden;
+    }
+    #footer::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 2px,
+        transparent 2px, transparent 22px
+      );
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 900px) {
+      .hide-md { display: none !important; }
+      .two-col  { grid-template-columns: 1fr !important; }
+      .four-col { grid-template-columns: 1fr 1fr !important; }
+    }
+    @media (max-width: 560px) {
+      .four-col { grid-template-columns: 1fr 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed star field -->
+  <div id="stars-bg" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+
+  <!-- ════════════════════ NAV ════════════════════ -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="#" style="display:flex;align-items:center;gap:11px;text-decoration:none;">
+        <img src="branding/logo.png" alt="$AF"
+          style="width:36px;height:36px;filter:drop-shadow(0 0 8px rgba(255,255,255,0.6));" />
+        <div>
+          <div class="f-bebas" style="font-size:1.3rem;color:#fff;letter-spacing:0.06em;line-height:1.05;">$AF</div>
+          <div style="font-size:0.48rem;letter-spacing:0.22em;color:rgba(255,255,255,0.7);font-weight:800;text-transform:uppercase;font-family:'Barlow',sans-serif;">AMERICA FIRST</div>
+        </div>
+      </a>
+
+      <div class="hide-md nav-links-center">
+        <a href="#chart-section" class="nav-link">Chart</a>
+        <a href="#community" class="nav-link">Community</a>
+        <a href="https://dexscreener.com/solana/8s4wtajwxlujp1rhjeqy1hev5ucfko8zh6ba8hcafega" target="_blank" class="nav-link">DexScreener</a>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="https://x.com/af_solana" target="_blank" class="social-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.261 5.635 5.901-5.635zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://t.me/americafirstpf" target="_blank" class="social-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <button class="btn-nav"
+          onclick="window.open('https://pump.fun/coin/FSTCPzq6srMJdtVKbD3FQNbZZWjDbnC27q2eyWLfpump','_blank')">
+          BUY $AF
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════ HERO ════════════════════ -->
+  <section id="hero">
+    <div class="hero-stripes"></div>
+    <div class="hero-hatch"></div>
+    <div class="hero-glow-center"></div>
+    <div class="hero-glow-bottom"></div>
+
+    <!-- Big decorative stars -->
+    <div class="deco-star" style="top:7%;left:3%;--sz:120px;--d:28s;">★</div>
+    <div class="deco-star" style="top:12%;right:5%;--sz:85px;--d:22s;--dir:reverse;">★</div>
+    <div class="deco-star" style="bottom:20%;left:6%;--sz:70px;--d:32s;">★</div>
+    <div class="deco-star" style="bottom:14%;right:4%;--sz:140px;--d:18s;--dir:reverse;">★</div>
+    <div class="deco-star" style="top:48%;left:1.5%;--sz:55px;--d:24s;">★</div>
+    <div class="deco-star" style="top:55%;right:2%;--sz:65px;--d:26s;--dir:reverse;">★</div>
+
+    <!-- Particles -->
+    <div id="particles-hero" style="position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;"></div>
+
+    <div style="position:relative;z-index:2;text-align:center;max-width:1000px;width:100%;">
+
+      <!-- Logo -->
+      <div class="fi d1" style="margin-bottom:20px;">
+        <img class="logo-float" src="branding/logo.png" alt="$AF"
+          style="width:160px;height:160px;margin:0 auto;cursor:pointer;" />
+      </div>
+
+      <!-- Headline -->
+      <h1 class="fi d2" style="line-height:0.82;margin-bottom:20px;">
+        <span class="hero-h1-top">AMERICA</span>
+        <span class="hero-h1-bot">FIRST</span>
+      </h1>
+
+
+      <!-- Live price box -->
+      <div class="fi d3" style="display:inline-flex;align-items:stretch;margin-bottom:40px;margin-top:28px;
+        border:3px solid rgba(255,255,255,0.4);background:rgba(0,20,100,0.5);backdrop-filter:blur(14px);">
+        <div style="padding:16px 30px;border-right:2px solid rgba(255,255,255,0.2);text-align:center;">
+          <div id="stat-price" class="f-bebas" style="font-size:1.85rem;letter-spacing:0.06em;color:#fff;">—</div>
+          <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:3px;font-family:'Barlow',sans-serif;font-weight:700;">Price</div>
+        </div>
+        <div style="padding:16px 30px;border-right:2px solid rgba(255,255,255,0.2);text-align:center;">
+          <div id="stat-change" class="f-bebas" style="font-size:1.85rem;letter-spacing:0.06em;color:#fff;">—</div>
+          <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:3px;font-family:'Barlow',sans-serif;font-weight:700;">24h</div>
+        </div>
+        <div style="padding:16px 30px;text-align:center;">
+          <div id="stat-mcap" class="f-bebas" style="font-size:1.85rem;letter-spacing:0.06em;color:#fff;">—</div>
+          <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:3px;font-family:'Barlow',sans-serif;font-weight:700;">Mkt Cap</div>
+        </div>
+      </div>
+
+      <!-- CTAs -->
+      <div class="fi d5" style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">
+        <button class="btn-hero buy-pulse"
+          onclick="window.open('https://pump.fun/coin/FSTCPzq6srMJdtVKbD3FQNbZZWjDbnC27q2eyWLfpump','_blank')">
+          ★ BUY $AF NOW ★
+        </button>
+        <button class="btn-ghost-hero"
+          onclick="document.getElementById('chart-section').scrollIntoView({behavior:'smooth'})">
+          VIEW CHART
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-bob" style="position:absolute;bottom:24px;left:50%;z-index:2;
+      display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0.4;">
+      <div style="font-size:0.52rem;letter-spacing:0.22em;text-transform:uppercase;font-family:'Barlow',sans-serif;">Scroll</div>
+      <svg width="11" height="20" viewBox="0 0 11 20" fill="none"><path d="M5.5 0v16M1 12l4.5 6 4.5-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <!-- ════════════════════ CHART ════════════════════ -->
+  <section id="chart-section">
+    <div style="max-width:1280px;margin:0 auto;position:relative;z-index:1;">
+
+
+      <!-- Chart frame with corner brackets -->
+      <div style="position:relative;width:100%;border:3px solid rgba(255,255,255,0.2);overflow:hidden;">
+        <iframe
+          src="https://dexscreener.com/solana/8s4wtajwxlujp1rhjeqy1hev5ucfko8zh6ba8hcafega?embed=1&theme=dark&trades=1&info=0"
+          style="width:100%;height:540px;border:none;display:block;"
+          title="$AF Chart" loading="lazy">
+        </iframe>
+        <!-- Corner accents in red -->
+        <div style="position:absolute;top:0;left:0;width:20px;height:20px;border-top:3px solid var(--red);border-left:3px solid var(--red);"></div>
+        <div style="position:absolute;top:0;right:0;width:20px;height:20px;border-top:3px solid var(--red);border-right:3px solid var(--red);"></div>
+        <div style="position:absolute;bottom:0;left:0;width:20px;height:20px;border-bottom:3px solid var(--red);border-left:3px solid var(--red);"></div>
+        <div style="position:absolute;bottom:0;right:0;width:20px;height:20px;border-bottom:3px solid var(--red);border-right:3px solid var(--red);"></div>
+      </div>
+
+      <!-- Links below chart -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap;">
+        <a href="https://dexscreener.com/solana/8s4wtajwxlujp1rhjeqy1hev5ucfko8zh6ba8hcafega" target="_blank" class="chart-link">↗ DEXSCREENER</a>
+        <a href="https://pump.fun/coin/FSTCPzq6srMJdtVKbD3FQNbZZWjDbnC27q2eyWLfpump" target="_blank" class="chart-link">↗ PUMP.FUN</a>
+        <a href="https://solscan.io/token/FSTCPzq6srMJdtVKbD3FQNbZZWjDbnC27q2eyWLfpump" target="_blank" class="chart-link">↗ SOLSCAN</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════ FLAG ════════════════════ -->
+  <div class="flag-bar"></div>
+
+  <!-- ════════════════════ COMMUNITY ════════════════════ -->
+  <section id="community">
+
+    <!-- Corner stars -->
+    <div class="deco-star" style="top:8%;left:2%;--sz:80px;color:rgba(255,255,255,0.12);--d:20s;">★</div>
+    <div class="deco-star" style="top:18%;right:3%;--sz:60px;color:rgba(255,255,255,0.1);--d:25s;--dir:reverse;">★</div>
+    <div class="deco-star" style="bottom:12%;left:4%;--sz:50px;color:rgba(255,255,255,0.1);--d:18s;">★</div>
+    <div class="deco-star" style="bottom:8%;right:3%;--sz:95px;color:rgba(255,255,255,0.07);--d:30s;--dir:reverse;">★</div>
+
+    <div style="position:relative;z-index:1;max-width:1100px;margin:0 auto;text-align:center;">
+
+      <img src="branding/logo.png" alt="$AF"
+        style="width:100px;height:100px;margin:0 auto 20px;filter:drop-shadow(0 0 30px rgba(255,255,255,0.5)) drop-shadow(0 0 60px rgba(232,25,44,0.4));" />
+
+      <h2 class="f-bebas" style="font-size:clamp(3.2rem,9vw,7rem);line-height:0.88;letter-spacing:0.02em;margin-bottom:18px;">
+        <span style="display:block;color:#fff;text-shadow:4px 4px 0 rgba(0,0,0,0.35);">THE PEOPLE</span>
+        <span style="display:block;color:#fff;text-shadow:4px 4px 0 rgba(0,0,0,0.35);">UNITED</span>
+        <span style="display:block;color:var(--red);text-shadow:4px 4px 0 rgba(0,0,0,0.4);">NEVER DEFEATED</span>
+      </h2>
+
+      <p class="f-bc" style="font-size:1.15rem;font-weight:700;letter-spacing:0.06em;color:rgba(255,255,255,0.75);text-transform:uppercase;max-width:480px;margin:0 auto 48px;">
+        Join the most American community in all of crypto.
+      </p>
+
+      <!-- Cards -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:52px;" class="two-col">
+
+        <div class="comm-card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+            <div style="width:40px;height:40px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.261 5.635 5.901-5.635zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </div>
+            <div class="f-bebas" style="font-size:1.25rem;letter-spacing:0.08em;color:#fff;">FOLLOW ON X</div>
+          </div>
+          <a href="https://x.com/af_solana" target="_blank" class="btn-card">JOIN NOW →</a>
+        </div>
+
+        <div class="comm-card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+            <div style="width:40px;height:40px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </div>
+            <div class="f-bebas" style="font-size:1.25rem;letter-spacing:0.08em;color:#fff;">TELEGRAM</div>
+          </div>
+          <a href="https://t.me/americafirstpf" target="_blank" class="btn-card">JOIN NOW →</a>
+        </div>
+
+        <div class="comm-card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+            <div style="width:40px;height:40px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="f-bebas" style="font-size:1.25rem;letter-spacing:0.08em;color:#fff;">BUY ON PUMPSWAP</div>
+          </div>
+          <a href="https://pump.fun/coin/FSTCPzq6srMJdtVKbD3FQNbZZWjDbnC27q2eyWLfpump" target="_blank" class="btn-card">BUY NOW →</a>
+        </div>
+
+      </div>
+
+      <!-- Big CTA -->
+      <div style="margin-bottom:40px;">
+        <button class="btn-cta-main buy-pulse"
+          onclick="window.open('https://pump.fun/coin/FSTCPzq6srMJdtVKbD3FQNbZZWjDbnC27q2eyWLfpump','_blank')">
+          ★ BUY $AF NOW ★
+        </button>
+      </div>
+
+      <!-- CA -->
+      <div class="ca-box">
+        <span style="font-size:0.6rem;letter-spacing:0.2em;color:rgba(255,255,255,0.7);font-weight:800;text-transform:uppercase;font-family:'Barlow',sans-serif;">CA:</span>
+        <span style="font-family:'Barlow',monospace;font-size:0.82rem;color:rgba(255,255,255,0.85);word-break:break-all;">FSTCPzq6srMJdtVKbD3FQNbZZWjDbnC27q2eyWLfpump</span>
+        <button class="ca-copy"
+          onclick="navigator.clipboard.writeText('FSTCPzq6srMJdtVKbD3FQNbZZWjDbnC27q2eyWLfpump').then(()=>{this.textContent='COPIED ✓';setTimeout(()=>this.textContent='COPY',1800)})">COPY</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════ FLAG ════════════════════ -->
+  <div class="flag-bar"></div>
+
+  <!-- ════════════════════ FOOTER ════════════════════ -->
+  <footer id="footer">
+    <div style="max-width:1280px;margin:0 auto;position:relative;z-index:1;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:24px;">
+
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <img src="branding/logo.png" alt="$AF" style="width:32px;height:32px;opacity:0.9;" />
+            <div>
+              <div class="f-bebas" style="font-size:1.1rem;color:#fff;letter-spacing:0.06em;">$AF</div>
+              <div style="font-size:0.47rem;letter-spacing:0.2em;color:rgba(255,255,255,0.55);font-weight:800;text-transform:uppercase;font-family:'Barlow',sans-serif;">America First · Solana</div>
+            </div>
+          </div>
+          <p style="font-size:0.78rem;color:rgba(255,255,255,0.3);max-width:220px;line-height:1.6;">The most patriotic memecoin on Solana.</p>
+        </div>
+
+        <div style="display:flex;gap:40px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.3);font-weight:700;margin-bottom:12px;font-family:'Barlow',sans-serif;">Links</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <a href="https://x.com/af_solana" target="_blank" class="nav-link" style="color:rgba(255,255,255,0.45);">X / Twitter</a>
+              <a href="https://t.me/americafirstpf" target="_blank" class="nav-link" style="color:rgba(255,255,255,0.45);">Telegram</a>
+              <a href="https://pump.fun/coin/FSTCPzq6srMJdtVKbD3FQNbZZWjDbnC27q2eyWLfpump" target="_blank" class="nav-link" style="color:rgba(255,255,255,0.45);">Pump.fun</a>
+              <a href="https://dexscreener.com/solana/8s4wtajwxlujp1rhjeqy1hev5ucfko8zh6ba8hcafega" target="_blank" class="nav-link" style="color:rgba(255,255,255,0.45);">DexScreener</a>
+              <a href="https://solscan.io/token/FSTCPzq6srMJdtVKbD3FQNbZZWjDbnC27q2eyWLfpump" target="_blank" class="nav-link" style="color:rgba(255,255,255,0.45);">Solscan</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flag-bar" style="opacity:0.35;margin-bottom:18px;height:5px;"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <p style="font-size:0.68rem;color:rgba(255,255,255,0.2);max-width:540px;line-height:1.6;">
+          $AF is a memecoin on Solana with no intrinsic value. Not financial advice. Crypto involves risk. Always DYOR.
+        </p>
+        <p style="font-size:0.68rem;color:rgba(255,255,255,0.15);">© 2026 $AF America First.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Twinkle star field
+    const sbg = document.getElementById('stars-bg');
+    for (let i = 0; i < 280; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const sz = Math.random() * 2 + 0.3;
+      s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${1.5+Math.random()*4}s;--dl:${Math.random()*6}s;`;
+      sbg.appendChild(s);
+    }
+
+    // Hero particles — red + white only
+    const pc = document.getElementById('particles-hero');
+    const pcols = ['#E8192C','#ffffff','#ff4444','rgba(255,255,255,0.9)','#cc0011'];
+    for (let i = 0; i < 50; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const sz = Math.random() * 5 + 1;
+      const drift = (Math.random() - 0.5) * 260;
+      p.style.cssText = `width:${sz}px;height:${sz}px;background:${pcols[i%pcols.length]};
+        bottom:${Math.random()*25}%;left:${Math.random()*100}%;
+        --d:${7+Math.random()*12}s;--dl:${Math.random()*8}s;--drift:${drift}px;opacity:0.7;`;
+      pc.appendChild(p);
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const h = a.getAttribute('href');
+        if (h === '#') return;
+        e.preventDefault();
+        const t = document.querySelector(h);
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Live stats from DexScreener
+    async function fetchStats() {
+      try {
+        const res = await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/8s4wtajwxlujp1rhjeqy1hev5ucfko8zh6ba8hcafega');
+        const data = await res.json();
+        const pair = data.pair || (data.pairs && data.pairs[0]);
+        if (!pair) return;
+
+        const price = parseFloat(pair.priceUsd);
+        const change = parseFloat(pair.priceChange?.h24 ?? 0);
+        const mcap = parseFloat(pair.marketCap || pair.fdv || 0);
+
+        const fmt = n => n >= 1e6 ? `$${(n/1e6).toFixed(2)}M` : n >= 1e3 ? `$${(n/1e3).toFixed(0)}K` : `$${n.toFixed(0)}`;
+        const fmtPrice = n => n < 0.001 ? `$${n.toFixed(7)}` : n < 1 ? `$${n.toFixed(4)}` : `$${n.toFixed(2)}`;
+        const sign = change >= 0 ? '+' : '';
+
+        document.getElementById('stat-price').textContent  = fmtPrice(price);
+        document.getElementById('stat-change').textContent = `${sign}${change.toFixed(2)}%`;
+        document.getElementById('stat-change').style.color = change >= 0 ? '#7fff7f' : '#ff8080';
+        document.getElementById('stat-mcap').textContent   = fmt(mcap);
+      } catch(e) {}
+    }
+    fetchStats();
+    setInterval(fetchStats, 30000);
+  </script>
+
+</body>
+</html>
